@@ -7,8 +7,8 @@ import json, os, re, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 
 tts = None
-# How far to slow the speech, and seconds between sentences. The sleep setting comes to about 130 words a minute.
-PACE = {True: [0.74, 1.0], False: [0.95, 0.35]}
+# How far to slow the speech, and seconds between sentences. Sleep comes to about 130 words a minute, study to about 150.
+PACE = {True: [0.74, 1.0], False: [0.79, 0.6]}
 
 def load(model, voices):
     global tts

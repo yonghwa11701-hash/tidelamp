@@ -553,146 +553,146 @@
  },
  "study-0a": {
   "text": "Choose one thing to work on. Say to yourself what finished will look like.",
-  "seconds": 4.41,
+  "seconds": 5.46,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-0b": {
-  "text": "Pick the one thing that matters most right now. Only one.",
-  "seconds": 3.8,
+  "text": "Pick the one thing that matters most right now. Just one.",
+  "seconds": 4.61,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-0c": {
   "text": "What would you be glad to have done by the next break? Start with that.",
-  "seconds": 4.02,
+  "seconds": 5.0,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-1a": {
   "text": "Put anything you do not need out of reach.",
-  "seconds": 2.34,
+  "seconds": 2.8,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-1b": {
   "text": "Close the tabs you will not use.",
-  "seconds": 1.94,
+  "seconds": 2.31,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-1c": {
   "text": "Turn your phone face down.",
-  "seconds": 1.79,
+  "seconds": 2.13,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-2a": {
   "text": "Take a few slow breaths with the tone. In as it rises. Out as it falls.",
-  "seconds": 5.64,
+  "seconds": 7.11,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-2b": {
   "text": "Before you start, breathe with the tone. Up is in. Down is out.",
-  "seconds": 5.05,
+  "seconds": 6.4,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-2c": {
   "text": "Follow the tone for a minute. Breathe in as it climbs. Breathe out as it sinks.",
-  "seconds": 5.57,
+  "seconds": 7.01,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-3a": {
   "text": "Begin with the smallest next step. I will tell you when it is time for a break.",
-  "seconds": 4.6,
+  "seconds": 5.69,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-3b": {
   "text": "Off you go. If you get stuck, make the next step smaller.",
-  "seconds": 3.78,
+  "seconds": 4.69,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-3c": {
   "text": "Start before you feel ready. I will keep an eye on the time.",
-  "seconds": 3.97,
+  "seconds": 4.92,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-4a": {
   "text": "Time for your break. Stand up, and look at something far away.",
-  "seconds": 3.97,
+  "seconds": 4.92,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-4b": {
   "text": "That is the end of this block. Get up, and fetch some water.",
-  "seconds": 3.92,
+  "seconds": 4.89,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-4c": {
   "text": "Stop there. Leave a note about what comes next, then have a stretch.",
-  "seconds": 4.5,
+  "seconds": 5.57,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-5a": {
   "text": "Your break is almost over. Decide what you will do next.",
-  "seconds": 3.93,
+  "seconds": 4.89,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-5b": {
   "text": "Nearly time to start again. Head back to your seat.",
-  "seconds": 3.65,
+  "seconds": 4.54,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  },
  "study-5c": {
   "text": "One more minute or so. Think about where you will pick things up.",
-  "seconds": 3.99,
+  "seconds": 4.95,
   "pace": [
-   0.95,
-   0.35
+   0.79,
+   0.6
   ]
  }
 }

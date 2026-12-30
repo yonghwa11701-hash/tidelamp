@@ -33,7 +33,7 @@
       ['I will leave you with the sound now. Good night.', 'That is everything for tonight. Good night, and sleep well.', 'I will stop talking now. Good night.']
     ],
     study: [
-      ['Choose one thing to work on. Say to yourself what finished will look like.', 'Pick the one thing that matters most right now. Only one.', 'What would you be glad to have done by the next break? Start with that.'],
+      ['Choose one thing to work on. Say to yourself what finished will look like.', 'Pick the one thing that matters most right now. Just one.', 'What would you be glad to have done by the next break? Start with that.'],
       ['Put anything you do not need out of reach.', 'Close the tabs you will not use.', 'Turn your phone face down.'],
       ['Take a few slow breaths with the tone. In as it rises. Out as it falls.', 'Before you start, breathe with the tone. Up is in. Down is out.', 'Follow the tone for a minute. Breathe in as it climbs. Breathe out as it sinks.'],
       ['Begin with the smallest next step. I will tell you when it is time for a break.', 'Off you go. If you get stuck, make the next step smaller.', 'Start before you feel ready. I will keep an eye on the time.'],
