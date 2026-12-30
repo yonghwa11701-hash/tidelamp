@@ -32,13 +32,15 @@ mark();
 function save() {
   const text = read(), out = text ? tidy(text) : prefs;
   for (const k in prefs) if (JSON.stringify(prefs[k]) !== JSON.stringify(base[k])) out[k] = prefs[k];
-  try { localStorage.setItem('tidelamp', JSON.stringify(out)); } catch {}
-  mark();
+  try { localStorage.setItem('tidelamp', JSON.stringify(out)); mark(); } catch {} // if storage is full, the next save tries these changes again
+}
+function take(from) { // use another tab's values, except where this tab has changes it could not save
+  for (const k in from) if (JSON.stringify(prefs[k]) === JSON.stringify(base[k])) { prefs[k] = from[k]; base[k] = JSON.parse(JSON.stringify(from[k])); }
 }
 function sync() { // take on settings saved by another tab, but stay on the session chosen here
   const text = read(); if (!text) return;
   const { mode, sleep, focus, ...rest } = tidy(text);
-  Object.assign(prefs, rest); mark();
+  take(rest);
 }
 
 let plan, state = 'idle'; // idle | preparing | playing | paused
@@ -238,7 +240,7 @@ async function swap(blob) { // put a finished track in place of the current one,
   if (position) audio.currentTime = position;
   if (want) {
     starting = true;
-    try { await playSoon(); } catch { if (mine === swapId) want = false; }
+    try { await playSoon(); } catch { if (mine === swapId && !audio.error) want = false; }
     if (mine !== swapId) return;
   }
   settle();
@@ -260,6 +262,7 @@ function tryPlay() { // if the phone refuses, show Resume so that one tap tries 
 }
 function settle() { // after a swap or restart, act on anything asked for in the meantime
   swapping = starting = false;
+  if (audio.error) { lost(); return; } // it failed while starting, when lost() was not listening
   if (moved) { audio.currentTime = position; moved = false; }
   if (audio.ended) { finish(); return; }
   state = want ? 'playing' : 'paused';
@@ -282,7 +285,7 @@ async function unfreeze() {
   if (state !== 'playing' || !want || swapping || mine !== swapId || audio.paused || audio.currentTime !== before) return;
   swapping = true; // keeps the pause handler from treating this as the person pausing
   audio.pause(); starting = true;
-  try { await playSoon(); } catch { if (mine === swapId) want = false; }
+  try { await playSoon(); } catch { if (mine === swapId && !audio.error) want = false; }
   if (mine === swapId) settle();
 }
 function fail(msg) { end(); showError(msg); }
@@ -373,7 +376,7 @@ addEventListener('storage', e => { // another open tab saved something: keep its
   if (e.key !== 'tidelamp') return;
   if (state === 'idle') { sync(); draw(); return; }
   const { trials, pending, skips, past, turn } = tidy(e.newValue); // the rest waits until this session ends
-  Object.assign(prefs, { trials, pending, skips, past, turn }); mark(); drawTest(false);
+  take({ trials, pending, skips, past, turn }); drawTest(false);
 });
 addEventListener('resize', () => drawTime(position));
 draw();
