@@ -1,0 +1,134 @@
+{
+ "unwind-0": {
+  "text": "Find a position you can stay in without effort. There is nothing to get right here.",
+  "seconds": 5.8
+ },
+ "unwind-1": {
+  "text": "Breathe with the soft tone. In as it rises. Slowly out as it falls. If that feels like a strain, just breathe normally.",
+  "seconds": 10.83
+ },
+ "unwind-2": {
+  "text": "Let your breath find its own pace now. Notice your forehead and your jaw. If they are holding on, let them drop a little.",
+  "seconds": 9.19
+ },
+ "unwind-3": {
+  "text": "Now your shoulders. Let the chair or the bed take their weight.",
+  "seconds": 4.95
+ },
+ "unwind-4": {
+  "text": "Unclench your hands. Let your stomach go soft.",
+  "seconds": 4.45
+ },
+ "unwind-5": {
+  "text": "Feel how heavy your legs are, all the way down to your feet.",
+  "seconds": 3.71
+ },
+ "unwind-6": {
+  "text": "If a thought turns up, that is fine. Let it pass by, and listen to the background sound again.",
+  "seconds": 6.63
+ },
+ "unwind-7": {
+  "text": "I will be quiet now. A soft bell will tell you when it is time to come back.",
+  "seconds": 5.61
+ },
+ "unwind-8": {
+  "text": "It is nearly time to come back. Let your breathing get a little deeper.",
+  "seconds": 5.24
+ },
+ "unwind-9": {
+  "text": "Move your fingers and your toes. Stretch if you would like to.",
+  "seconds": 4.99
+ },
+ "unwind-10": {
+  "text": "Open your eyes when you are ready. Take your time standing up.",
+  "seconds": 4.97
+ },
+ "drift-0": {
+  "text": "The day is finished. Anything left over can wait until morning.",
+  "seconds": 5.31
+ },
+ "drift-1": {
+  "text": "Get comfortable, and let your eyes close.",
+  "seconds": 2.56
+ },
+ "drift-2": {
+  "text": "Breathe with the soft tone. In as it rises. Slowly out as it falls. If that feels like a strain, just breathe normally.",
+  "seconds": 10.83
+ },
+ "drift-3": {
+  "text": "Let your breath do what it likes now. Let your face go loose. Your eyelids, your cheeks, your tongue.",
+  "seconds": 7.59
+ },
+ "drift-4": {
+  "text": "Let your arms sink into the mattress. They have nothing left to carry.",
+  "seconds": 5.22
+ },
+ "drift-5": {
+  "text": "Let your back widen. Let your hips and your legs grow heavy.",
+  "seconds": 4.95
+ },
+ "drift-6": {
+  "text": "Picture a place where you once felt completely at ease. Look around it slowly.",
+  "seconds": 5.61
+ },
+ "drift-7": {
+  "text": "Notice the light there. Notice what the air feels like.",
+  "seconds": 4.75
+ },
+ "drift-8": {
+  "text": "You do not have to try to sleep. Resting is enough.",
+  "seconds": 4.5
+ },
+ "drift-9": {
+  "text": "I will leave you with the sound now. Good night.",
+  "seconds": 4.01
+ },
+ "short-0": {
+  "text": "Choose one task. Say to yourself what finished will look like.",
+  "seconds": 4.13
+ },
+ "short-1": {
+  "text": "Put anything you do not need out of reach.",
+  "seconds": 2.35
+ },
+ "short-2": {
+  "text": "Take six slow breaths with the tone. In as it rises. Out as it falls.",
+  "seconds": 5.56
+ },
+ "short-3": {
+  "text": "Begin with the smallest next step. I will tell you when it is time for a break.",
+  "seconds": 4.62
+ },
+ "short-4": {
+  "text": "Time for your break. Stand up, and look at something far away.",
+  "seconds": 3.98
+ },
+ "short-5": {
+  "text": "Your break is almost over. Decide what you will do next.",
+  "seconds": 3.93
+ },
+ "long-0": {
+  "text": "Choose one task. Say to yourself what finished will look like.",
+  "seconds": 4.13
+ },
+ "long-1": {
+  "text": "Put anything you do not need out of reach.",
+  "seconds": 2.35
+ },
+ "long-2": {
+  "text": "Take six slow breaths with the tone. In as it rises. Out as it falls.",
+  "seconds": 5.56
+ },
+ "long-3": {
+  "text": "Begin with the smallest next step. I will tell you when it is time for a break.",
+  "seconds": 4.62
+ },
+ "long-4": {
+  "text": "Time for your break. Stand up, and look at something far away.",
+  "seconds": 3.98
+ },
+ "long-5": {
+  "text": "Your break is almost over. Decide what you will do next.",
+  "seconds": 3.93
+ }
+}

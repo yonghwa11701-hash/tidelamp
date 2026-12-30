@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-mode="sleep">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tidelamp</title>
+<meta name="description" content="Sleep and study sessions with a spoken guide. Works offline.">
+<meta name="theme-color" content="#12323a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tidelamp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tidelamp</h1>
+    <div class="switch" role="group" aria-label="Mode">
+      <button data-set-mode="sleep">Sleep</button><button data-set-mode="focus">Study</button>
+    </div>
+  </header>
+
+  <section id="rate" aria-label="Rate your last session" hidden>
+    <p id="question"></p>
+    <div id="scores" class="lengths" role="group" aria-labelledby="question"></div>
+    <p class="ends"><span>1 = not at all</span><span>5 = very</span></p>
+    <button id="skip">Skip</button>
+  </section>
+
+  <section id="picker" aria-label="Session">
+    <div id="cards"></div>
+    <div id="lengths" class="lengths" role="group" aria-label="Length"></div>
+  </section>
+
+  <section class="player" aria-label="Player">
+    <div class="now"><span id="stage"></span><span id="clock"></span></div>
+    <div class="chart">
+      <svg id="curve" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+        <defs><clipPath id="played"><rect id="playedRect" x="0" y="0" width="0" height="150"/></clipPath></defs>
+        <path id="area"/><path id="areaPlayed" clip-path="url(#played)"/>
+      </svg>
+      <i id="dot"></i>
+      <input id="seek" type="range" min="0" max="100" value="0" step="1" aria-label="Position in session" disabled>
+    </div>
+    <p id="caption" aria-live="off"></p>
+    <div class="actions">
+      <button id="play" class="primary">Start</button>
+      <button id="stop" hidden>End session</button>
+    </div>
+    <p id="status" role="status" class="unseen"></p>
+    <p id="error" role="alert" hidden></p>
+  </section>
+
+  <section class="settings" aria-label="Sound">
+    <div class="row"><span>Background</span>
+      <div class="switch" role="group" aria-label="Background sound">
+        <button data-sound="sea">Sea</button><button data-sound="rain">Rain</button>
+      </div></div>
+    <label class="row"><span>Background level</span><input id="noise" type="range" min="0" max="100"></label>
+    <label class="row"><span>Voice level</span><input id="voice" type="range" min="0" max="100"></label>
+    <label class="row" id="toneRow"><span>Sleep tones</span><input id="tone" type="range" min="0" max="100"></label>
+    <div id="testBox">
+      <label class="row"><span>Test the tones on me</span><input id="test" type="checkbox"></label>
+      <p id="testNote"></p><button id="restart">Start the test again</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>Slow breathing may ease stress, but a large trial found it no better than breathing at a normal pace. Sleep tones are optional, need stereo headphones, and have mixed evidence. Study has no tones because in one large study they made people’s reasoning worse.</p>
+    <p>The sound should keep playing when you lock your phone. iPhones need iOS 15.4 or later, and anyone on iOS 26 should update to 26.2 or later. Don’t use while driving. If you have epilepsy or a breathing condition, ask a doctor first.</p>
+  </footer>
+</main>
+<audio id="audio" preload="auto"></audio>
+<script src="sessions.js"></script>
+<script src="synth.js"></script>
+<script src="trial.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

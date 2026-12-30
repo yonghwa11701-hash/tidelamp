@@ -1,0 +1,51 @@
+:root{--bg:#12323a;--panel:#1a414a;--ink:#e9f1ec;--soft:#a9c4c1;--water:#2b5f69;--fill:#7fc4b8;--accent:#f4a58a;--on:#2b1712;color-scheme:dark}
+[data-mode=focus]{--bg:#e6eee4;--panel:#d5e2d6;--ink:#17332f;--soft:#48645e;--water:#b9d0c4;--fill:#3f8f7f;--accent:#b8432a;--on:#fff;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,Seravek,"Segoe UI",system-ui,sans-serif;transition:background .5s;-webkit-text-size-adjust:100%}
+main{max-width:480px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+h1{font-size:22px;font-weight:600;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.switch{display:flex;background:var(--panel);border-radius:12px;padding:3px}
+.switch button{padding:0 16px;border-radius:9px;min-height:40px}
+.switch [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+#cards button{display:block;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--water);color:var(--soft)}
+#cards strong{display:block;font-size:25px;line-height:1.2;font-weight:500}
+#cards [aria-pressed=true]{color:var(--ink)}
+#cards [aria-pressed=true] strong{color:var(--accent);font-weight:600}
+.lengths{display:flex;gap:8px;margin-top:14px;min-height:44px}
+.lengths button{padding:0 16px;border-radius:12px;border:1px solid var(--water)}
+.lengths [aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.player{margin-top:22px}
+.now{display:flex;justify-content:space-between;align-items:baseline}
+#clock{font-size:44px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.chart{position:relative;height:150px;margin:12px -20px 0}
+.chart svg{width:100%;height:100%;display:block}
+#area{fill:var(--water)}#areaPlayed{fill:var(--fill)}
+#dot{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#seek:disabled{cursor:default}
+.chart:has(#seek:focus-visible){outline:3px solid var(--accent)}
+#caption.idle{min-height:0!important}
+#caption{min-height:4.4em;margin:16px 0 8px;font-size:18px}
+.actions{display:flex;gap:10px}
+.actions button{padding:0 20px;border-radius:14px;min-height:54px;border:1px solid var(--water)}
+.actions .primary{flex:1;background:var(--accent);color:var(--on);border:0;font-weight:600;font-size:18px}
+#error{color:var(--accent)}
+.settings{margin-top:26px;border-top:1px solid var(--water)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;border-bottom:1px solid var(--water)}
+.row input[type=range]{width:52%;height:44px;accent-color:var(--accent)}
+.row input[type=checkbox]{width:26px;height:26px;accent-color:var(--accent)}
+#testNote{color:var(--soft);font-size:15px;margin:10px 0}
+#restart,#skip{text-decoration:underline;padding:0}
+#rate{background:var(--panel);border-radius:16px;padding:16px;margin-bottom:16px}
+#rate p{margin:0}#question{font-size:18px}
+#scores button{flex:1;padding:0}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);padding-top:6px}
+footer{color:var(--soft);font-size:14px;margin-top:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[aria-disabled=true]{opacity:.7}
