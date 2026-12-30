@@ -7,6 +7,8 @@ import json, os, re, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 
 tts = None
+# How far to slow the speech, and seconds between sentences. The sleep setting comes to about 130 words a minute.
+PACE = {True: [0.74, 1.0], False: [0.95, 0.35]}
 
 def load(model, voices):
     global tts
@@ -25,7 +27,7 @@ def extra_sound(x, rate):
 def record(line):
     import numpy as np, soundfile as sf
     # The model adds stray sounds when asked to speak slowly, so speak at normal speed and slow the audio afterwards.
-    target, pause = (0.82, 0.7) if line["sleep"] else (0.95, 0.35)
+    target, pause = PACE[line["sleep"]]
     name, tmp, parts, worst = line["name"], f"voice/{line['name']}.tmp.wav", [], 0
     for sentence in re.findall(r"[^.?]+[.?]", line["text"]):
         best = None
@@ -43,13 +45,13 @@ def record(line):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-ac", "1", "-b:a", "56k", f"voice/{name}.mp3"], check=True)
     os.remove(tmp)
     if worst >= 60: print(f"listen to {name}: {worst} ms of extra sound", flush=True)
-    return name, {"text": line["text"], "seconds": round(len(x) / rate, 2)}
+    return name, {"text": line["text"], "seconds": round(len(x) / rate, 2), "pace": PACE[line["sleep"]]}
 
 if __name__ == "__main__":
     lines = json.loads(subprocess.check_output(["node", "-e", "console.log(JSON.stringify(require('./sessions.js').all()))"]))
     os.makedirs("voice", exist_ok=True)
     old = json.load(open("voice/index.json")) if os.path.exists("voice/index.json") else {}
-    have = lambda x: old.get(x["name"], {}).get("text") == x["text"] and os.path.exists(f"voice/{x['name']}.mp3")
+    have = lambda x: [old.get(x["name"], {}).get(k) for k in ("text", "pace")] == [x["text"], PACE[x["sleep"]]] and os.path.exists(f"voice/{x['name']}.mp3")
     index = {x["name"]: old[x["name"]] for x in lines if have(x)}
     todo = [x for x in lines if not have(x)]
     with ProcessPoolExecutor(3, initializer=load, initargs=sys.argv[1:3]) as pool:

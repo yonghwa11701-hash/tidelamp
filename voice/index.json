@@ -1,350 +1,698 @@
 {
  "unwind-0a": {
   "text": "Find a position you can stay in without effort. There is nothing to get right here.",
-  "seconds": 5.96
+  "seconds": 6.83,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-0b": {
   "text": "Settle somewhere comfortable. For the next few minutes, nobody needs anything from you.",
-  "seconds": 5.76
+  "seconds": 6.6,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-0c": {
   "text": "Sit or lie down, whichever feels better. You can shift around whenever you like.",
-  "seconds": 6.03
+  "seconds": 6.9,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-1a": {
   "text": "Breathe with the soft tone. In as it rises. Slowly out as it falls. If that feels like a strain, just breathe normally.",
-  "seconds": 10.53
+  "seconds": 12.35,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-1b": {
   "text": "Follow the tone with your breath. Rising, breathe in. Falling, breathe out. Ignore it if it does not suit you.",
-  "seconds": 9.79
+  "seconds": 11.49,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-1c": {
   "text": "Let the tone set the pace. Breathe in as it climbs. Breathe out as it sinks. Keep it easy, and stop if it feels forced.",
-  "seconds": 10.48
+  "seconds": 12.29,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-2a": {
   "text": "Let your breath find its own pace now.",
-  "seconds": 2.55
+  "seconds": 2.83,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-2b": {
   "text": "You can stop following the tone now.",
-  "seconds": 2.23
+  "seconds": 2.47,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-2c": {
   "text": "Breathe however you like from here.",
-  "seconds": 2.13
+  "seconds": 2.36,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-3a": {
   "text": "Notice your forehead and your jaw. If they are holding on, let them drop a little.",
-  "seconds": 5.96
+  "seconds": 6.84,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-3b": {
   "text": "Start at the top of your head. Smooth out your brow. Let your teeth come apart.",
-  "seconds": 7.1
+  "seconds": 8.33,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-3c": {
   "text": "Let the small muscles around your eyes go quiet. Then your mouth. Then your throat.",
-  "seconds": 7.29
+  "seconds": 8.52,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-4a": {
   "text": "Now your shoulders. Let the chair or the bed take their weight.",
-  "seconds": 4.85
+  "seconds": 5.6,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-4b": {
   "text": "Let your shoulders slide down, away from your ears.",
-  "seconds": 3.34
+  "seconds": 3.7,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-4c": {
   "text": "Feel your back being held up. You can stop holding it yourself.",
-  "seconds": 5.01
+  "seconds": 5.77,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-5a": {
   "text": "Unclench your hands. Let your stomach go soft.",
-  "seconds": 4.48
+  "seconds": 5.18,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-5b": {
   "text": "Turn your attention to your hands. Let each finger loosen.",
-  "seconds": 4.62
+  "seconds": 5.35,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-5c": {
   "text": "Let your arms grow heavy, from the shoulder to the fingertips.",
-  "seconds": 3.84
+  "seconds": 4.25,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-6a": {
   "text": "Feel how heavy your legs are, all the way down to your feet.",
-  "seconds": 3.86
+  "seconds": 4.28,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-6b": {
   "text": "Let your knees and your ankles go slack.",
-  "seconds": 2.77
+  "seconds": 3.07,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-6c": {
   "text": "Notice the weight of your heels. Let your feet fall wherever they want to.",
-  "seconds": 5.44
+  "seconds": 6.25,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-7a": {
   "text": "If a thought turns up, that is fine. Let it pass by, and listen to the background sound again.",
-  "seconds": 6.6
+  "seconds": 7.52,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-7b": {
   "text": "Your mind may wander off. When you notice, come back to the sound. That is all there is to do.",
-  "seconds": 7.56
+  "seconds": 8.85,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-7c": {
   "text": "Plans and worries may drop in. You can leave them for later, and rest here a little longer.",
-  "seconds": 6.29
+  "seconds": 7.2,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-8a": {
   "text": "I will be quiet now. A soft bell will tell you when it is time to come back.",
-  "seconds": 5.58
+  "seconds": 6.4,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-8b": {
   "text": "I will leave you in peace for a while. Listen for the bell at the end.",
-  "seconds": 5.01
+  "seconds": 5.78,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-8c": {
   "text": "The next part is yours. I will ring a soft bell before I speak again.",
-  "seconds": 5.23
+  "seconds": 6.0,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-9a": {
   "text": "It is nearly time to come back. Let your breathing get a little deeper.",
-  "seconds": 5.14
+  "seconds": 5.93,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-9b": {
   "text": "We are close to the end now. Take one fuller breath, and let it go.",
-  "seconds": 5.09
+  "seconds": 5.86,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-9c": {
   "text": "Slowly start to notice the room again. The air, the light, the sounds outside.",
-  "seconds": 5.65
+  "seconds": 6.49,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-10a": {
   "text": "Move your fingers and your toes. Stretch if you would like to.",
-  "seconds": 4.81
+  "seconds": 5.54,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-10b": {
   "text": "Roll your shoulders. Turn your head gently from side to side.",
-  "seconds": 5.03
+  "seconds": 5.8,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-10c": {
   "text": "Wriggle your hands and feet a little, then stretch out slowly.",
-  "seconds": 3.74
+  "seconds": 4.14,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-11a": {
   "text": "Open your eyes when you are ready. Take your time standing up.",
-  "seconds": 4.99
+  "seconds": 5.75,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-11b": {
   "text": "Let your eyes open. There is no rush to get up.",
-  "seconds": 4.34
+  "seconds": 5.05,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "unwind-11c": {
   "text": "Come back when it suits you. Move slowly at first.",
-  "seconds": 4.35
+  "seconds": 5.04,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-0a": {
   "text": "The day is finished. Anything left over can wait until morning.",
-  "seconds": 5.19
+  "seconds": 5.97,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-0b": {
   "text": "You have done enough for today. Everything else can wait.",
-  "seconds": 4.4
+  "seconds": 5.1,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-0c": {
   "text": "Nothing more is expected of you tonight.",
-  "seconds": 2.64
+  "seconds": 2.93,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-1a": {
   "text": "Get comfortable, and let your eyes close.",
-  "seconds": 2.48
+  "seconds": 2.75,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-1b": {
   "text": "Pull the covers how you like them. Close your eyes.",
-  "seconds": 4.19
+  "seconds": 4.84,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-1c": {
   "text": "Find the cool side of the pillow, and let your eyes close.",
-  "seconds": 3.41
+  "seconds": 3.78,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-2a": {
   "text": "Breathe with the soft tone. In as it rises. Slowly out as it falls. If that feels like a strain, just breathe normally.",
-  "seconds": 10.53
+  "seconds": 12.35,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-2b": {
   "text": "Follow the tone with your breath. Rising, breathe in. Falling, breathe out. Ignore it if it does not suit you.",
-  "seconds": 9.79
+  "seconds": 11.49,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-2c": {
   "text": "Let the tone set the pace. Breathe in as it climbs. Breathe out as it sinks. Keep it easy, and stop if it feels forced.",
-  "seconds": 10.48
+  "seconds": 12.29,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-3a": {
   "text": "Let your breath do what it likes now.",
-  "seconds": 2.26
+  "seconds": 2.51,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-3b": {
   "text": "You can forget about your breath now.",
-  "seconds": 2.3
+  "seconds": 2.56,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-3c": {
   "text": "No need to follow anything now.",
-  "seconds": 2.21
+  "seconds": 2.44,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-4a": {
   "text": "Let your face go loose. Your eyelids, your cheeks, your tongue.",
-  "seconds": 4.82
+  "seconds": 5.55,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-4b": {
   "text": "Let your eyelids grow heavy. Let your jaw hang a little.",
-  "seconds": 4.62
+  "seconds": 5.34,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-4c": {
   "text": "Feel your head sink into the pillow. Let your face go blank.",
-  "seconds": 4.91
+  "seconds": 5.66,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-5a": {
   "text": "Let your arms sink into the mattress. They have nothing left to carry.",
-  "seconds": 5.21
+  "seconds": 5.99,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-5b": {
   "text": "Let your hands lie still, wherever they have landed.",
-  "seconds": 3.36
+  "seconds": 3.73,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-5c": {
   "text": "Your arms can switch off for the night. First one, then the other.",
-  "seconds": 4.87
+  "seconds": 5.61,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-6a": {
   "text": "Let your back widen. Let your hips and your legs grow heavy.",
-  "seconds": 5.04
+  "seconds": 5.82,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-6b": {
   "text": "Feel the bed underneath you, holding all of your weight.",
-  "seconds": 3.31
+  "seconds": 3.66,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-6c": {
   "text": "Let the heaviness move down. Through your hips. Your knees. Your feet.",
-  "seconds": 7.91
+  "seconds": 9.44,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-7a": {
   "text": "Picture a place where you once felt completely at ease. Look around it slowly.",
-  "seconds": 5.76
+  "seconds": 6.6,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-7b": {
   "text": "Imagine a small boat, tied up in still water. You are lying in it, under a blanket.",
-  "seconds": 6.18
+  "seconds": 7.07,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-7c": {
   "text": "Imagine a quiet path you know well. It is evening, and you are in no hurry.",
-  "seconds": 5.53
+  "seconds": 6.36,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-8a": {
   "text": "Notice the light there. Notice what the air feels like.",
-  "seconds": 4.63
+  "seconds": 5.35,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-8b": {
   "text": "It rocks a little, and settles. It rocks a little, and settles.",
-  "seconds": 4.83
+  "seconds": 5.55,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-8c": {
   "text": "Notice the ground under each step. Notice the sky getting darker.",
-  "seconds": 5.39
+  "seconds": 6.19,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-9a": {
   "text": "You do not have to try to sleep. Resting is enough.",
-  "seconds": 4.51
+  "seconds": 5.2,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-9b": {
   "text": "If sleep is slow tonight, that is all right. Lying here is still rest.",
-  "seconds": 5.51
+  "seconds": 6.32,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-9c": {
   "text": "There is no need to check the time. Let the night look after itself.",
-  "seconds": 4.99
+  "seconds": 5.76,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-10a": {
   "text": "I will leave you with the sound now. Good night.",
-  "seconds": 3.95
+  "seconds": 4.6,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-10b": {
   "text": "That is everything for tonight. Good night, and sleep well.",
-  "seconds": 4.64
+  "seconds": 5.38,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "drift-10c": {
   "text": "I will stop talking now. Good night.",
-  "seconds": 3.73
+  "seconds": 4.35,
+  "pace": [
+   0.74,
+   1.0
+  ]
  },
  "study-0a": {
   "text": "Choose one thing to work on. Say to yourself what finished will look like.",
-  "seconds": 4.41
+  "seconds": 4.41,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-0b": {
   "text": "Pick the one thing that matters most right now. Only one.",
-  "seconds": 3.8
+  "seconds": 3.8,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-0c": {
   "text": "What would you be glad to have done by the next break? Start with that.",
-  "seconds": 4.02
+  "seconds": 4.02,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-1a": {
   "text": "Put anything you do not need out of reach.",
-  "seconds": 2.34
+  "seconds": 2.34,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-1b": {
   "text": "Close the tabs you will not use.",
-  "seconds": 1.94
+  "seconds": 1.94,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-1c": {
   "text": "Turn your phone face down.",
-  "seconds": 1.79
+  "seconds": 1.79,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-2a": {
   "text": "Take a few slow breaths with the tone. In as it rises. Out as it falls.",
-  "seconds": 5.64
+  "seconds": 5.64,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-2b": {
   "text": "Before you start, breathe with the tone. Up is in. Down is out.",
-  "seconds": 5.05
+  "seconds": 5.05,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-2c": {
   "text": "Follow the tone for a minute. Breathe in as it climbs. Breathe out as it sinks.",
-  "seconds": 5.57
+  "seconds": 5.57,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-3a": {
   "text": "Begin with the smallest next step. I will tell you when it is time for a break.",
-  "seconds": 4.6
+  "seconds": 4.6,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-3b": {
   "text": "Off you go. If you get stuck, make the next step smaller.",
-  "seconds": 3.78
+  "seconds": 3.78,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-3c": {
   "text": "Start before you feel ready. I will keep an eye on the time.",
-  "seconds": 3.97
+  "seconds": 3.97,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-4a": {
   "text": "Time for your break. Stand up, and look at something far away.",
-  "seconds": 3.97
+  "seconds": 3.97,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-4b": {
   "text": "That is the end of this block. Get up, and fetch some water.",
-  "seconds": 3.92
+  "seconds": 3.92,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-4c": {
   "text": "Stop there. Leave a note about what comes next, then have a stretch.",
-  "seconds": 4.5
+  "seconds": 4.5,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-5a": {
   "text": "Your break is almost over. Decide what you will do next.",
-  "seconds": 3.93
+  "seconds": 3.93,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-5b": {
   "text": "Nearly time to start again. Head back to your seat.",
-  "seconds": 3.65
+  "seconds": 3.65,
+  "pace": [
+   0.95,
+   0.35
+  ]
  },
  "study-5c": {
   "text": "One more minute or so. Think about where you will pick things up.",
-  "seconds": 3.99
+  "seconds": 3.99,
+  "pace": [
+   0.95,
+   0.35
+  ]
  }
 }
