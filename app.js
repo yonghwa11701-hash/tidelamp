@@ -25,14 +25,28 @@ const read = () => { try { return localStorage.getItem('tidelamp'); } catch { re
 const prefs = tidy(read());
 // Plays with the ringer switch off, and avoids iPhone sound loss after switching apps (same bug report as unfreeze).
 if (navigator.audioSession) try { navigator.audioSession.type = 'playback'; } catch {}
-const save = () => { try { localStorage.setItem('tidelamp', JSON.stringify(prefs)); } catch {} };
+// Another tab may have saved since this one last did, so only what changed here is written over its copy.
+let base = {};
+const mark = () => { base = JSON.parse(JSON.stringify(prefs)); };
+mark();
+function save() {
+  const text = read(), out = text ? tidy(text) : prefs;
+  for (const k in prefs) if (JSON.stringify(prefs[k]) !== JSON.stringify(base[k])) out[k] = prefs[k];
+  try { localStorage.setItem('tidelamp', JSON.stringify(out)); } catch {}
+  mark();
+}
+function sync() { // take on settings saved by another tab, but stay on the session chosen here
+  const text = read(); if (!text) return;
+  const { mode, sleep, focus, ...rest } = tidy(text);
+  Object.assign(prefs, rest); mark();
+}
 
 let plan, state = 'idle'; // idle | preparing | playing | paused
 // Kept from page load, so an update that arrives mid-session can't swap in different sound code.
 let synthUrl = 'synth.js';
 fetch(synthUrl).then(r => r.ok ? r.blob() : null).then(b => { if (b) synthUrl = URL.createObjectURL(b); }).catch(() => {});
 let want = false;      // what the person last asked for: sound on or off. Taps during a swap only change this.
-let run = 0, swapId = 0, swapping = false, moved = false, worker = null, remixTimer = 0, loop = 0;
+let run = 0, swapId = 0, swapping = false, moved = false, starting = false, worker = null, remixTimer = 0, loop = 0;
 let url = '', clips = null, position = 0, lastT = 0, heard = 0, testing = false, armBeat = true, logged = false, round = 1;
 
 const id = () => prefs[prefs.mode], session = () => SESSIONS[id()];
@@ -193,28 +207,51 @@ function render() { // a newer request always replaces one still running
     if (worker !== w) return;
     if (!url) { fail('The sound could not be made. Close other apps and try a shorter session.'); return; }
     w.terminate(); worker = null; // the track that is playing carries on
-    $('error').textContent = 'That change could not be made, so the sound stays as it was. Close other apps and try again.'; $('error').hidden = false;
+    showError(KEPT);
     draw();
   };
   w.onmessage = e => { w.terminate(); if (worker === w) { worker = null; $('error').hidden = true; swap(e.data.blob); } };
   w.postMessage({ plan, carrier: session().carrier, clips,
     mix: { tone: tone / 100, noise: prefs[noiseKey()] / 100, voice: prefs.voice / 100, sound: prefs.sound, beat: testing ? armBeat : true } });
 }
+const KEPT = 'That change could not be made, so the sound stays as it was. Close other apps and try again.';
+const showError = msg => { $('error').textContent = msg; $('error').hidden = false; };
+let giveUp = () => {}; // stops waiting for a track that has been replaced, or whose session has ended
+const open = src => new Promise((ok, no) => {
+  giveUp(); giveUp = () => no(new Error('replaced'));
+  audio.onloadedmetadata = ok; audio.onerror = () => no(new Error('sound')); audio.src = src;
+});
 async function swap(blob) { // put a finished track in place of the current one, at the same position
   if (state === 'idle') return;
-  const mine = ++swapId, old = url;
-  swapping = true;
-  url = URL.createObjectURL(blob);
-  audio.loop = round < rounds(); audio.src = url;
-  if (old) URL.revokeObjectURL(old);
-  await new Promise(r => audio.addEventListener('loadedmetadata', r, { once: true }));
+  const mine = ++swapId, old = url, next = URL.createObjectURL(blob);
+  let kept = false;
+  swapping = true; starting = false; audio.loop = round < rounds();
+  try { await open(next); url = next; if (old) URL.revokeObjectURL(old); }
+  catch { // the old track is only let go once the new one has loaded, so it can be put back
+    URL.revokeObjectURL(next);
+    if (mine === swapId && old) try { await open(old); kept = true; } catch {}
+    if (mine === swapId && !kept) { fail('This phone could not play the sound. Try a shorter session.'); return; }
+  }
   if (mine !== swapId) return; // ended, or replaced by a newer track
+  audio.onerror = lost;
+  if (kept) showError(KEPT);
   if (position) audio.currentTime = position;
   if (want) {
+    starting = true;
     try { await playSoon(); } catch { if (mine === swapId) want = false; }
     if (mine !== swapId) return;
   }
   settle();
+}
+let lostAt = -Infinity;
+async function lost() { // the phone dropped the track: load the same one again and carry on
+  if (state === 'idle' || swapping || !url) return;
+  const mine = swapId, again = performance.now() - lostAt < 10000; lostAt = performance.now();
+  try {
+    if (again) throw new Error('keeps failing');
+    const blob = await (await fetch(url)).blob();
+    if (mine === swapId && !swapping) swap(blob);
+  } catch { if (mine === swapId) fail('The sound stopped and could not be restarted. Close other apps, then start again.'); }
 }
 // play() can stay unanswered on a phone, so stop waiting after 3 seconds.
 const playSoon = () => Promise.race([audio.play(), new Promise(r => setTimeout(r, 3000))]);
@@ -222,7 +259,7 @@ function tryPlay() { // if the phone refuses, show Resume so that one tap tries 
   audio.play().catch(() => { if (!swapping && audio.paused && state !== 'idle') { want = false; state = 'paused'; draw(); } });
 }
 function settle() { // after a swap or restart, act on anything asked for in the meantime
-  swapping = false;
+  swapping = starting = false;
   if (moved) { audio.currentTime = position; moved = false; }
   if (audio.ended) { finish(); return; }
   state = want ? 'playing' : 'paused';
@@ -244,11 +281,11 @@ async function unfreeze() {
   await new Promise(r => setTimeout(r, 1500));
   if (state !== 'playing' || !want || swapping || mine !== swapId || audio.paused || audio.currentTime !== before) return;
   swapping = true; // keeps the pause handler from treating this as the person pausing
-  audio.pause();
+  audio.pause(); starting = true;
   try { await playSoon(); } catch { if (mine === swapId) want = false; }
   if (mine === swapId) settle();
 }
-function fail(msg) { end(); $('error').textContent = msg; $('error').hidden = false; }
+function fail(msg) { end(); showError(msg); }
 async function start() {
   const mine = ++run;
   $('error').hidden = true; $('caption').textContent = '';
@@ -269,14 +306,14 @@ async function start() {
   clips = c; render();
 }
 function end() {
-  state = 'idle'; want = swapping = moved = false; run++; swapId++;
+  state = 'idle'; want = swapping = moved = starting = false; run++; swapId++; giveUp(); lostAt = -Infinity;
   clearTimeout(remixTimer);
   if (worker) { worker.terminate(); worker = null; }
   audio.pause(); audio.removeAttribute('src'); audio.load();
   if (url) { URL.revokeObjectURL(url); url = ''; }
   clips = null; position = 0; $('caption').textContent = '';
   if (stale) { location.reload(); return; }
-  draw();
+  sync(); draw();
 }
 let finished = false, stale = false;
 $('play').onclick = () => { if (state === 'idle') start(); else if (state !== 'preparing') setWant(!want); };
@@ -284,16 +321,15 @@ $('stop').onclick = end;
 // These also fire for the lock screen, headphones and phone calls.
 audio.onplay = () => { if (state === 'paused' && !swapping) { want = true; state = 'playing'; draw(); frame(); } };
 audio.onpause = () => {
-  if (state === 'idle' || swapping || audio.ended || !audio.paused) return;
+  if (state === 'idle' || (swapping && !starting) || audio.ended || !audio.paused) return; // loading a track also pauses it
   want = false;
-  if (state === 'playing') { state = 'paused'; draw(); }
+  if (state === 'playing' && !swapping) { state = 'paused'; draw(); }
 };
 audio.onended = () => { if (state === 'playing' && !swapping) finish(); };
 function finish() {
   logListening(plan.duration); finished = true; end();
   $('caption').textContent = $('status').textContent = 'Session finished.';
 }
-audio.onerror = () => { if (state !== 'idle' && audio.getAttribute('src')) fail('This phone could not play the sound. Try a shorter session.'); };
 audio.onseeking = () => { if (state !== 'preparing' && !swapping) lastT = audio.currentTime; };
 audio.ontimeupdate = () => {
   if (state !== 'playing' || swapping) return;
@@ -335,13 +371,17 @@ document.addEventListener('visibilitychange', () => {
 });
 addEventListener('storage', e => { // another open tab saved something: keep its ratings
   if (e.key !== 'tidelamp') return;
-  const { trials, pending, skips, past, turn } = tidy(e.newValue);
-  Object.assign(prefs, { trials, pending, skips, past, turn }); drawTest(state === 'idle');
+  if (state === 'idle') { sync(); draw(); return; }
+  const { trials, pending, skips, past, turn } = tidy(e.newValue); // the rest waits until this session ends
+  Object.assign(prefs, { trials, pending, skips, past, turn }); mark(); drawTest(false);
 });
 addEventListener('resize', () => drawTime(position));
 draw();
 if ('serviceWorker' in navigator && isSecureContext) {
-  const updating = !!navigator.serviceWorker.controller; // a new version is ready: use it as soon as nothing is playing
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (updating) { stale = true; if (state === 'idle') location.reload(); } });
+  let updating = !!navigator.serviceWorker.controller; // false on the first visit, when the first change is only the install
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!updating) { updating = true; return; }
+    stale = true; if (state === 'idle') location.reload(); // a new version is ready: use it as soon as nothing is playing
+  });
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
 }
