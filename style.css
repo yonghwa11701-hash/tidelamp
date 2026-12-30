@@ -49,3 +49,6 @@ footer{color:var(--soft);font-size:14px;margin-top:20px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [aria-disabled=true]{opacity:.7}
+.settings .switch button{padding:0 11px;font-size:15px}
+.settings .row{flex-wrap:wrap;padding:6px 0;row-gap:0}
+.settings .row input[type=range]{flex:0 0 52%}

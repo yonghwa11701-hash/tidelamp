@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id), audio = $('audio');
-const prefs = { mode: 'sleep', sleep: 'unwind', focus: 'short', len: {}, sound: 'sea', noise: 50, tone: 0, voice: 80, test: false, trials: {}, pending: {}, skips: {}, past: {} };
+const prefs = { mode: 'sleep', sleep: 'unwind', focus: 'short', len: {}, sound: 'sea', noise: 50, breath: 'slow', rounds: 1, turn: {}, tone: 0, voice: 80, test: false, trials: {}, pending: {}, skips: {}, past: {} };
 try { Object.assign(prefs, JSON.parse(localStorage.getItem('tidelamp') || '{}')); } catch {}
 if (!prefs.pending || prefs.pending.id) prefs.pending = {};
 const save = () => { try { localStorage.setItem('tidelamp', JSON.stringify(prefs)); } catch {} };
@@ -8,11 +8,13 @@ const save = () => { try { localStorage.setItem('tidelamp', JSON.stringify(prefs
 let plan, state = 'idle'; // idle | preparing | playing | paused
 let want = false;      // what the person last asked for: sound on or off. Taps during a swap only change this.
 let run = 0, swapId = 0, swapping = false, worker = null, remixTimer = 0, loop = 0;
-let url = '', clips = null, position = 0, lastT = 0, heard = 0, testing = false, armBeat = true, logged = false;
+let url = '', clips = null, position = 0, lastT = 0, heard = 0, testing = false, armBeat = true, logged = false, round = 1;
 
 const id = () => prefs[prefs.mode], session = () => SESSIONS[id()];
 const minutes = () => { const s = session(), l = prefs.len[id()]; return s.lengths.includes(l) ? l : s.lengths[0]; };
 const rated = () => prefs.trials[id()] || [];
+const rounds = () => prefs.mode === 'focus' ? prefs.rounds : 1;
+const makePlan = version => session().build(minutes(), { breath: prefs.breath, version });
 const clock = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const press = (sel, test) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', test(b)));
 
@@ -32,11 +34,11 @@ function drawTime(t) {
   $('clock').textContent = clock(plan.duration - t);
   $('seek').value = t;
   $('seek').setAttribute('aria-valuetext', clock(plan.duration - t) + ' left');
-  $('stage').textContent = { idle: 'Ready', preparing: 'Preparing sound…', paused: 'Paused' }[state] || (worker && 'Updating sound…') || plan.stages.filter(s => s[0] <= t).pop()[1];
+  $('stage').textContent = { idle: 'Ready', preparing: 'Preparing sound…', paused: 'Paused' }[state] || (worker && 'Updating sound…') || plan.stages.filter(s => s[0] <= t).pop()[1] + (rounds() > 1 ? `, ${round} of ${rounds()}` : '');
   if (state === 'idle' || state === 'preparing') return;
-  const b = plan.breath, cue = plan.cues.filter(c => c[0] <= t && t < c[0] + 14).pop();
-  const breathing = t >= b.from && t < b.to;
-  $('caption').textContent = breathing ? ((t - b.from) % (b.in + b.out) < b.in ? 'Breathe in' : 'Breathe out') : cue ? cue[1] : '';
+  const b = plan.breath, cue = plan.cues.filter(c => c.t <= t && t < c.t + 14).pop();
+  const breathing = b && t >= b.from && t < b.to;
+  $('caption').textContent = breathing ? ((t - b.from) % (b.in + b.out) < b.in ? 'Breathe in' : 'Breathe out') : cue ? cue.text : '';
 }
 function frame() { // the dot grows and shrinks with the breathing tone
   cancelAnimationFrame(loop);
@@ -54,21 +56,24 @@ function draw() {
   document.querySelector('meta[name=theme-color]').content = prefs.mode === 'sleep' ? '#12323a' : '#e6eee4';
   const idle = state === 'idle';
   if (idle) {
-    plan = session().build(minutes());
+    plan = makePlan(0);
     $('seek').max = plan.duration;
     $('cards').replaceChildren(...Object.entries(SESSIONS).filter(([, s]) => s.mode === prefs.mode).map(([key, s]) => {
       const b = button('', key === id(), () => { prefs[prefs.mode] = key; save(); draw(); $('cards').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); });
       const n = document.createElement('strong'); n.textContent = s.name; b.append(n, s.blurb);
       return b;
     }));
-    const L = session().lengths;
-    $('lengths').hidden = L.length < 2;
-    $('lengths').replaceChildren(...L.map(n => button(n + ' min', n === minutes(), () => { prefs.len[id()] = n; save(); draw(); })));
+    const study = prefs.mode === 'focus';
+    $('lengths').setAttribute('aria-label', study ? 'Repeats' : 'Length');
+    $('lengths').replaceChildren(...study
+      ? [1, 2, 3, 4].map(n => button(n === 1 ? 'Once' : '× ' + n, n === prefs.rounds, () => { prefs.rounds = n; save(); draw(); }))
+      : session().lengths.map(n => button(n + ' min', n === minutes(), () => { prefs.len[id()] = n; save(); draw(); })));
     drawCurve();
   }
   $('picker').hidden = document.querySelector('header .switch').hidden = !idle;
   $('caption').classList.toggle('idle', idle);
-  $('stop').hidden = idle;
+  $('stop').hidden = idle; $('breathRow').hidden = !idle;
+  press('[data-breath]', b => b.dataset.breath === prefs.breath);
   $('seek').disabled = !(state === 'playing' || state === 'paused');
   $('play').setAttribute('aria-disabled', state === 'preparing');
   $('play').textContent = idle ? 'Start' : state === 'preparing' ? 'Preparing…' : want ? 'Pause' : 'Resume';
@@ -137,9 +142,9 @@ const silence = (() => { // a short silent track, started inside the tap so iPho
   return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
 })();
 async function loadClips() {
-  const ctx = new OfflineAudioContext(1, 1, TideSynth.rateFor(plan.duration)), name = id(); // decodes only; never plays
-  return Promise.all(plan.cues.map(async (_, i) => {
-    const r = await fetch(`voice/${name}-${i}.mp3`);
+  const ctx = new OfflineAudioContext(1, 1, TideSynth.CLIP_RATE); // decodes only; never plays
+  return Promise.all(plan.cues.map(async c => {
+    const r = await fetch(`voice/${c.clip}.mp3`);
     if (!r.ok) throw new Error('voice');
     return (await ctx.decodeAudioData(await r.arrayBuffer())).getChannelData(0);
   }));
@@ -161,7 +166,7 @@ async function swap(blob) { // put a finished track in place of the current one,
   const mine = ++swapId, old = url;
   swapping = true;
   url = URL.createObjectURL(blob);
-  audio.loop = false; audio.src = url;
+  audio.loop = round < rounds(); audio.src = url;
   if (old) URL.revokeObjectURL(old);
   await new Promise(r => audio.addEventListener('loadedmetadata', r, { once: true }));
   if (mine !== swapId) return; // ended, or replaced by a newer track
@@ -185,9 +190,12 @@ function fail(msg) { end(); $('error').textContent = msg; $('error').hidden = fa
 async function start() {
   const mine = ++run;
   $('error').hidden = true; $('caption').textContent = '';
-  state = 'preparing'; want = true; finished = false; heard = lastT = position = 0; logged = false; clips = null;
+  state = 'preparing'; want = true; finished = false; heard = lastT = position = 0; logged = false; clips = null; round = 1;
   testing = prefs.mode === 'sleep' && prefs.test && !TideTrial.result(rated());
   armBeat = testing ? TideTrial.nextArm(rated()) : true;
+  const turn = prefs.turn[id()] || 0;
+  plan = makePlan(testing ? 0 : turn % TideLines.VERSIONS); // the blind test keeps the words the same
+  prefs.turn[id()] = turn + 1; save();
   audio.src = silence; audio.loop = true; audio.play().catch(() => {});
   if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({
     title: session().name, artist: 'Tidelamp', artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }]
@@ -205,9 +213,10 @@ function end() {
   audio.pause(); audio.removeAttribute('src'); audio.load();
   if (url) { URL.revokeObjectURL(url); url = ''; }
   clips = null; position = 0; $('caption').textContent = '';
+  if (stale) { location.reload(); return; }
   draw();
 }
-let finished = false;
+let finished = false, stale = false;
 $('play').onclick = () => { if (state === 'idle') start(); else if (state !== 'preparing') setWant(!want); };
 $('stop').onclick = end;
 // These also fire for the lock screen, headphones and phone calls.
@@ -226,6 +235,7 @@ audio.onerror = () => { if (state !== 'idle' && audio.getAttribute('src')) fail(
 audio.onseeking = () => { if (state !== 'preparing' && !swapping) lastT = audio.currentTime; };
 audio.ontimeupdate = () => {
   if (state !== 'playing' || swapping) return;
+  if (audio.loop && position > plan.duration - 90 && audio.currentTime < position - 60) { round++; audio.loop = round < rounds(); }
   position = audio.currentTime; logListening(position); drawTime(position);
 };
 $('seek').oninput = e => { position = lastT = +e.target.value; if (!swapping) audio.currentTime = position; drawTime(position); };
@@ -235,12 +245,13 @@ if ('mediaSession' in navigator) {
 }
 
 // ---------- settings ----------
-document.querySelectorAll('[data-set-mode]').forEach(b => { b.onclick = () => { prefs.mode = b.dataset.setMode; save(); draw(); }; });
+document.querySelectorAll('[data-set-mode]').forEach(b => { b.onclick = () => { prefs.mode = b.dataset.setMode; $('caption').textContent = ''; save(); draw(); }; });
 const remix = () => { // wait for the slider to settle, then rebuild the track once
   save(); clearTimeout(remixTimer);
   if (state !== 'idle' && clips) remixTimer = setTimeout(render, 400);
 };
 document.querySelectorAll('[data-sound]').forEach(b => { b.onclick = () => { prefs.sound = b.dataset.sound; remix(); press('[data-sound]', x => x === b); }; });
+document.querySelectorAll('[data-breath]').forEach(b => { b.onclick = () => { prefs.breath = b.dataset.breath; save(); draw(); }; });
 for (const k of ['noise', 'tone', 'voice']) $(k).onchange = e => { prefs[k] = +e.target.value; remix(); };
 $('test').onchange = e => { prefs.test = e.target.checked; save(); draw(); };
 $('restart').onclick = () => { // earlier results are kept and counted
@@ -251,4 +262,8 @@ $('restart').onclick = () => { // earlier results are kept and counted
 document.addEventListener('visibilitychange', () => { if (!document.hidden && state === 'idle') drawTest(true); });
 addEventListener('resize', () => drawTime(position));
 draw();
-if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && isSecureContext) {
+  const updating = !!navigator.serviceWorker.controller; // a new version is ready: use it as soon as nothing is playing
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (updating) { stale = true; if (state === 'idle') location.reload(); } });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
