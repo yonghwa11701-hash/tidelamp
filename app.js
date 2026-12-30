@@ -3,6 +3,8 @@ const $ = id => document.getElementById(id), audio = $('audio');
 const prefs = { mode: 'sleep', sleep: 'unwind', focus: 'short', len: {}, sound: 'sea', noise: 50, breath: 'slow', rounds: 1, turn: {}, tone: 0, voice: 80, test: false, trials: {}, pending: {}, skips: {}, past: {} };
 try { Object.assign(prefs, JSON.parse(localStorage.getItem('tidelamp') || '{}')); } catch {}
 if (!prefs.pending || prefs.pending.id) prefs.pending = {};
+// Plays with the ringer switch off, and avoids iPhone sound loss after switching apps (same bug report as unfreeze).
+if (navigator.audioSession) try { navigator.audioSession.type = 'playback'; } catch {}
 const save = () => { try { localStorage.setItem('tidelamp', JSON.stringify(prefs)); } catch {} };
 
 let plan, state = 'idle'; // idle | preparing | playing | paused
@@ -186,6 +188,19 @@ function setWant(on) {
   if (state === 'preparing' || swapping) { draw(); return; } // swap() acts on it when it finishes
   if (on) audio.play().catch(() => {}); else audio.pause();
 }
+// After switching apps, an iPhone can leave a track "playing" with its clock stopped and send no event
+// (https://bugs.webkit.org/show_bug.cgi?id=323022). Pausing and playing again frees it.
+async function unfreeze() {
+  const before = audio.currentTime, mine = swapId;
+  await new Promise(r => setTimeout(r, 1500));
+  if (state !== 'playing' || !want || swapping || mine !== swapId || audio.paused || audio.currentTime !== before) return;
+  swapping = true; // keeps the pause handler from treating this as the person pausing
+  audio.pause();
+  try { await audio.play(); } catch { if (mine === swapId) want = false; }
+  if (mine !== swapId) return;
+  if (!want) { audio.pause(); state = 'paused'; }
+  swapping = false; draw(); frame();
+}
 function fail(msg) { end(); $('error').textContent = msg; $('error').hidden = false; }
 async function start() {
   const mine = ++run;
@@ -259,7 +274,10 @@ $('restart').onclick = () => { // earlier results are kept and counted
   (prefs.past[k] ||= []).push({ ...r, skips: prefs.skips[k] });
   delete prefs.trials[k]; delete prefs.skips[k]; delete prefs.pending[k]; save(); draw();
 };
-document.addEventListener('visibilitychange', () => { if (!document.hidden && state === 'idle') drawTest(true); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  if (state === 'idle') drawTest(true); else unfreeze();
+});
 addEventListener('resize', () => drawTime(position));
 draw();
 if ('serviceWorker' in navigator && isSecureContext) {
