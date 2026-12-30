@@ -1,8 +1,8 @@
-:root{--bg:#12323a;--panel:#1a414a;--ink:#e9f1ec;--soft:#a9c4c1;--water:#2b5f69;--fill:#7fc4b8;--accent:#f4a58a;--on:#2b1712;color-scheme:dark}
-[data-mode=focus]{--bg:#e6eee4;--panel:#d5e2d6;--ink:#17332f;--soft:#48645e;--water:#b9d0c4;--fill:#3f8f7f;--accent:#b8432a;--on:#fff;color-scheme:light}
+:root{--bg:#12323a;--panel:#1a414a;--ink:#e9f1ec;--soft:#a9c4c1;--water:#2b5f69;--fill:#7fc4b8;--accent:#f4a58a;--on:#2b1712;--line:#6f9fa5;color-scheme:dark}
+[data-mode=focus]{--bg:#e6eee4;--panel:#d5e2d6;--ink:#17332f;--soft:#48645e;--water:#b9d0c4;--fill:#3f8f7f;--accent:#b8432a;--on:#fff;--line:#6b887e;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,Seravek,"Segoe UI",system-ui,sans-serif;transition:background .5s;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,Seravek,"Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 main{max-width:480px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
 h1{font-size:22px;font-weight:600;margin:0}
@@ -17,8 +17,8 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
 #cards [aria-pressed=true]{color:var(--ink)}
 #cards [aria-pressed=true] strong{color:var(--accent);font-weight:600}
 .lengths{display:flex;gap:8px;margin-top:14px;min-height:44px}
-.lengths button{padding:0 16px;border-radius:12px;border:1px solid var(--water)}
-.lengths [aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.lengths button{padding:0 16px;border-radius:12px;border:1px solid var(--line)}
+.lengths [aria-pressed=true]{border:2px solid var(--ink);font-weight:600}
 .player{margin-top:22px}
 .now{display:flex;justify-content:space-between;align-items:baseline}
 #clock{font-size:44px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
@@ -26,13 +26,14 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
 .chart svg{width:100%;height:100%;display:block}
 #area{fill:var(--water)}#areaPlayed{fill:var(--fill)}
 #dot{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
-#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#seek{position:absolute;top:0;left:8px;width:calc(100% - 16px);height:100%;margin:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:150px}
 #seek:disabled{cursor:default}
 .chart:has(#seek:focus-visible){outline:3px solid var(--accent)}
 #caption.idle{min-height:0!important}
 #caption{min-height:4.4em;margin:16px 0 8px;font-size:18px}
 .actions{display:flex;gap:10px}
-.actions button{padding:0 20px;border-radius:14px;min-height:54px;border:1px solid var(--water)}
+.actions button{padding:0 20px;border-radius:14px;min-height:54px;border:1px solid var(--line)}
 .actions .primary{flex:1;background:var(--accent);color:var(--on);border:0;font-weight:600;font-size:18px}
 #error{color:var(--accent)}
 .settings{margin-top:26px;border-top:1px solid var(--water)}
@@ -46,6 +47,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
 #scores button{flex:1;padding:0}
 .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);padding-top:6px}
 footer{color:var(--soft);font-size:14px;margin-top:20px}
+@media (hover:hover){button:hover{filter:brightness(1.12)}[data-mode=focus] button:hover{filter:brightness(.94)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [aria-disabled=true]{opacity:.7}

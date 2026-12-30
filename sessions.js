@@ -56,6 +56,8 @@
       const move = t => t >= plan.breath.from && t < half ? Math.max(times[guide], t - gap) : t;
       cues = cues.filter(c => c.i !== guide && c.i !== release).map(c => ({ ...c, t: move(c.t) }));
       stages = stages.filter(s => s[1] !== 'Breathing').map(([t, n]) => [move(t), n]);
+      plan.shape = plan.shape.map(([t, y]) => [move(t), y]);
+      if (plan.beats) plan.beats = plan.beats.map(([t, f]) => [move(t), f]);
       plan.breath = null;
     }
     plan.stages = stages;

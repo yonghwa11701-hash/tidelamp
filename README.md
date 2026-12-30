@@ -17,4 +17,4 @@ Each session has three wordings that take turns. Choose sea, rain or brown noise
 [EVIDENCE.md](EVIDENCE.md) lists what the research supports and what it doesn't. Tidelamp is not a medical device and has not been tested in a study. Playback with the screen locked has not yet been confirmed on a physical iPhone.
 
 ## Development
-There is no build step. Serve the folder with `python3 -m http.server`. Run the tests with `node test.js` (needs ffmpeg). After changing a spoken line, run `make_voice.py`. After changing any file, raise `VERSION` in `sw.js`.
+There is no build step. Serve the folder with `python3 -m http.server`. Run the tests with `node test.js` (needs ffmpeg). `browser-test.js` checks the app itself in Chrome or WebKit (needs Playwright). After changing a spoken line, run `make_voice.py`. After changing any file, raise `VERSION` in `sw.js`.

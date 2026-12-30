@@ -27,6 +27,7 @@ for (const [id, s] of Object.entries(S)) if (!only || only === id) for (const mi
       for (const q of p.chimes) assert(c.t + v.seconds < q || c.t >= q + 3, `${tag}: talks over the bell`);
     });
     if (b) assert.equal((b.to - b.from) % (b.in + b.out), 0, `${tag}: breathing stops mid-breath`);
+    for (const k of ['shape', 'beats']) p[k]?.forEach((q, i) => assert(!i || q[0] > p[k][i - 1][0], `${tag}: ${k} out of order`));
     p.stages.forEach((q, i) => assert(!i || q[0] > p.stages[i - 1][0], `${tag}: stages out of order`));
   }
   const p = s.build(min, { version: 1 }), clips = p.cues.map(load), tones = p.beats ? [0, 1] : [0];
@@ -62,7 +63,12 @@ if (!only || only === 'sound') {
 if (!only || only === 'trial') {
   for (let n = 0; n < 500; n++) { const r = []; while (r.length < 2 * T.PER_ARM) r.push({ beat: T.nextArm(r), score: 3 }); assert.equal(r.filter(x => x.beat).length, T.PER_ARM); }
   const mk = (a, b) => [...a.map(score => ({ beat: true, score })), ...b.map(score => ({ beat: false, score }))];
-  assert.equal(T.result(mk([5, 5], [1, 1])), null);
+  assert.equal(T.result(mk([5, 5], [1, 1])), null); const ones = n => Array(n).fill(1);
+  assert.equal(T.result(mk(ones(12), ones(5))), null); assert.equal(T.result(mk(ones(5), ones(12))), null);
+  assert.equal(T.nextArm([], () => 0.49), true); assert.equal(T.nextArm([], () => 0.5), false); // 12 of 24 places left are "beat"
+  assert.equal(T.nextArm(mk(ones(9), []), () => 0.19), true); assert.equal(T.nextArm(mk(ones(9), []), () => 0.21), false); // 3 of 15
+  // three high scores, all in one arm: p = 2 * C(21,9) / C(24,12), worked out by hand
+  const three = T.result(mk([5, 5, 5, ...ones(9)], ones(12))); assert(Math.abs(three.p - 2 * 293930 / 2704156) < 1e-9); assert.equal(three.diff, 1);
   const big = T.result(mk(Array(12).fill(5), Array(12).fill(1))); assert.equal(big.verdict, 'helps'); assert(Math.abs(big.p - 2 / 2704156) < 1e-9);
   assert.equal(T.result(mk(Array(12).fill(1), Array(12).fill(5))).verdict, 'hurts');
   assert.equal(T.result(mk(Array(12).fill(3), Array(12).fill(3))).verdict, 'unclear');
